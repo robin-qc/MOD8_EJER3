@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎮 Juego de Memoria Mejorado</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Fondo animado (añadido) -->
+  <div class="background-animation"></div>
+  
+  <!-- Contenedor principal -->
+  <div class="game-container">
+    <h1 class="game-title">
+      <i class="fas fa-brain"></i>
+      <span class="title-text">Juego de Memoria</span>
+      <span class="title-emoji">🎮</span>
+    </h1>
+
+    <!-- Panel de información mejorado -->
+    <div class="info">
+      <div class="info-item">
+        <div class="info-icon">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="info-content">
+          <span class="info-label">Tiempo</span>
+          <span id="timer" class="info-value">00:00</span>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <div class="info-icon">
+          <i class="fas fa-shoe-prints"></i>
+        </div>
+        <div class="info-content">
+          <span class="info-label">Movimientos</span>
+          <span id="moves" class="info-value">0</span>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <div class="info-icon">
+          <i class="fas fa-trophy"></i>
+        </div>
+        <div class="info-content">
+          <span class="info-label">Puntuación</span>
+          <span id="score" class="info-value">0</span>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <button id="resetBtn" class="reset-btn">
+          <i class="fas fa-redo"></i>
+          <span>Reiniciar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel de controles adicionales (añadido) -->
+    <div class="extra-controls">
+      <button id="pauseBtn" class="control-btn">
+        <i class="fas fa-pause"></i>
+        Pausar
+      </button>
+      <button id="hintBtn" class="control-btn">
+        <i class="fas fa-lightbulb"></i>
+        Pista (<span id="hintCount">3</span>)
+      </button>
+      <button id="themeBtn" class="control-btn">
+        <i class="fas fa-moon"></i>
+        Tema
+      </button>
+    </div>
+
+    <!-- Tablero de juego (original) -->
+    <div id="gameBoard" class="board"></div>
+
+    <!-- Estadísticas (añadido) -->
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-label">Mejor tiempo:</span>
+        <span id="bestTime" class="stat-value">--:--</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Mejor puntuación:</span>
+        <span id="bestScore" class="stat-value">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Partidas ganadas:</span>
+        <span id="gamesWon" class="stat-value">0</span>
+      </div>
+    </div>
+
+    <!-- Instrucciones (añadido) -->
+    <div class="instructions">
+      <p><i class="fas fa-info-circle"></i> Haz clic en dos cartas para encontrar las parejas. ¡Completa el juego en el menor tiempo posible!</p>
+    </div>
+  </div>
+
+  <!-- Modal de victoria (añadido) -->
+  <div class="victory-modal" id="victoryModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <i class="fas fa-trophy"></i>
+        <h2>¡Felicidades! 🎉</h2>
+      </div>
+      <div class="modal-body">
+        <div class="victory-stats">
+          <div class="stat">
+            <i class="fas fa-clock"></i>
+            <span>Tiempo:</span>
+            <strong id="victoryTime">00:00</strong>
+          </div>
+          <div class="stat">
+            <i class="fas fa-shoe-prints"></i>
+            <span>Movimientos:</span>
+            <strong id="victoryMoves">0</strong>
+          </div>
+          <div class="stat">
+            <i class="fas fa-trophy"></i>
+            <span>Puntuación:</span>
+            <strong id="victoryScore">0</strong>
+          </div>
+        </div>
+        <div class="stars" id="victoryStars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="playAgainBtn" class="modal-btn">
+          <i class="fas fa-redo"></i>
+          Jugar otra vez
+        </button>
+        <button id="shareBtn" class="modal-btn">
+          <i class="fas fa-share-alt"></i>
+          Compartir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación (añadido) -->
+  <div class="notification" id="notification"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
